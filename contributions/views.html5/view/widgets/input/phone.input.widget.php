@@ -13,6 +13,13 @@ class InputWidgetPhone extends InputWidgetPhoneBase {
 	 */
 	protected function render_input($attrs, $params, $name, $title, $value, $policy) {
 		$attrs['pattern'] = Validation::e123_phone_regex();
-		return html::input('tel', $name, $attrs);
+        if (!isset($attrs['title'])) {
+            $attrs['title'] = tr('Start with + and country code (e.g., +49 170 1234567)', 'views.html5');
+        }
+        if (!isset($attrs['placeholder'])) {
+            $attrs['placeholder'] = '+49 170 1234567';
+        }
+
+        return html::input('tel', $name, $attrs);
 	}
 }
